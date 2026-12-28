@@ -83,10 +83,12 @@
   /* Pure CSS Main Tab Switching (Zero-JS!) */
   .tab-panel { display: none; }
   #rtab-timeline:checked ~ .app-shell #tab-timeline { display: block; }
+  #rtab-profile:checked ~ .app-shell #tab-profile { display: block; }
   #rtab-overview:checked ~ .app-shell #tab-overview { display: block; }
   #rtab-people:checked ~ .app-shell #tab-people { display: block; }
 
   #rtab-timeline:checked ~ .app-shell .tab-nav label[for="rtab-timeline"],
+  #rtab-profile:checked ~ .app-shell .tab-nav label[for="rtab-profile"],
   #rtab-overview:checked ~ .app-shell .tab-nav label[for="rtab-overview"],
   #rtab-people:checked ~ .app-shell .tab-nav label[for="rtab-people"] {
     color: var(--olive);
@@ -1412,6 +1414,65 @@
     flex-shrink: 0;
   }
 
+  /* ==========================================
+     TAB: Profile
+     ========================================== */
+  .pf-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+  .pf-nav a { border: 1px solid var(--line); background: var(--card); color: var(--ink-sub); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; }
+  .pf-nav a:hover { border-color: var(--olive); color: var(--ink); }
+  .pf-sec, .entry-card { scroll-margin-top: 170px; }
+  .pf-grid { display: grid; gap: 14px; }
+  .pf-grid.g2 { grid-template-columns: repeat(2, 1fr); }
+  .pf-grid.g3 { grid-template-columns: repeat(3, 1fr); }
+  .pf-grid.g4 { grid-template-columns: repeat(4, 1fr); }
+  .pf-card, .pf-box, .pf-basic, .pf-vgroup, .pf-path { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+  .pf-card { padding: 14px 16px; }
+  .pf-box { padding: 16px 18px; }
+  .pf-card-title { margin: 0 0 6px; font-size: 13.5px; font-weight: 700; color: var(--olive); }
+  .pf-card p, .pf-day p, .pf-path p, .pf-values p { margin: 0; font-size: 13px; line-height: 1.75; color: var(--ink-sub); }
+  .pf-card p b { color: var(--ink); }
+  .pf-basic { display: grid; grid-template-columns: 220px 1fr; gap: 22px; padding: 18px; align-items: start; }
+  .pf-rows { margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 26px; }
+  .pf-rows > div { display: grid; grid-template-columns: 84px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .pf-rows dt { font-size: 12px; font-weight: 700; color: var(--olive); line-height: 1.8; }
+  .pf-rows dd { margin: 0; font-size: 13px; line-height: 1.7; color: var(--ink); }
+  .pf-rows.slim { grid-template-columns: 1fr; }
+  .pf-rows.slim > div { grid-template-columns: 92px 1fr; }
+  .pf-rows.slim > div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .pf-rows.slim dd { color: var(--ink-sub); }
+  .pf-colors { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 14px; font-size: 12px; color: var(--ink-sub); }
+  .pf-colors span { display: inline-flex; align-items: center; gap: 6px; }
+  .pf-colors i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line-strong); display: inline-block; }
+  .pf-colors small { font-size: 10.5px; color: var(--ink-muted); }
+  .pf-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .pf-day { list-style: none; margin: 0; padding: 0; }
+  .pf-day li { display: grid; grid-template-columns: 74px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .pf-day li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .pf-day time { font-size: 13.5px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pf-day b { font-size: 13px; }
+  .pf-who { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+  .pf-who .pf-card-title { margin: 0; font-size: 15px; color: var(--ink); }
+  .pf-who span { font-size: 11.5px; color: var(--ink-muted); }
+  .pf-tag { margin-left: auto; font-style: normal; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 9px; }
+  .pf-tag.t { background: var(--olive-soft); color: var(--olive); }
+  .pf-tag.n { background: var(--burgundy-soft); color: var(--burgundy); }
+  .pf-tag.k { background: var(--slate-soft); color: var(--slate); }
+  .pf-values { columns: 2; column-gap: 16px; }
+  .pf-vgroup { break-inside: avoid; padding: 14px 16px 6px; margin-bottom: 14px; }
+  .pf-values details { border-top: 1px solid var(--line); }
+  .pf-values summary { cursor: pointer; padding: 9px 22px 9px 0; font-size: 13px; font-weight: 700; color: var(--ink); list-style: none; position: relative; }
+  .pf-values summary::-webkit-details-marker { display: none; }
+  .pf-values summary::after { content: "＋"; position: absolute; right: 2px; top: 9px; color: var(--olive); }
+  .pf-values details[open] summary::after { content: "−"; }
+  .pf-values details p { padding: 0 0 12px; }
+  .pf-values summary:focus-visible, .pf-nav a:focus-visible, .pf-jump:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+  .pf-path { list-style: none; margin: 0; padding: 6px 18px; }
+  .pf-path li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .pf-path li:last-child { border-bottom: 0; }
+  .pf-when b { display: block; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .pf-when span { font-size: 11.5px; color: var(--ink-muted); }
+  .pf-jump { display: inline-block; margin-left: 6px; font-size: 12px; font-weight: 700; color: var(--olive); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; white-space: nowrap; }
+
   /* Responsive */
   @media (max-width: 900px) {
     .era-evolution-grid,
@@ -1420,11 +1481,21 @@
     .people-grid,
     .everyday-grid,
     .music-grid { grid-template-columns: 1fr; }
+    .pf-grid.g3, .pf-grid.g4 { grid-template-columns: repeat(2, 1fr); }
+    .pf-two, .pf-rows { grid-template-columns: 1fr; }
+    .pf-values { columns: 1; }
+    .pf-sec, .entry-card { scroll-margin-top: 250px; }
   }
 
   @media (max-width: 600px) {
     .site-header { padding: 14px 12px 0; }
     .brand-title { font-size: 18px; }
+    .tab-btn { padding: 10px 11px 12px; font-size: 12.5px; }
+    .pf-grid.g2, .pf-grid.g3, .pf-grid.g4 { grid-template-columns: 1fr; }
+    .pf-basic { grid-template-columns: 1fr; padding: 16px; }
+    .pf-face { width: 150px; margin: 0 auto; }
+    .pf-path li { grid-template-columns: 1fr; gap: 3px; }
+    .pf-when { display: flex; align-items: baseline; gap: 8px; }
     .main-wrap { padding: 16px 12px 48px; }
     .timeline-list { padding-left: 16px; margin-left: 4px; }
     .entry-card::before { left: -24px; }
@@ -1438,6 +1509,7 @@
 
 <!-- Pure CSS State Controllers (Work even if JavaScript is disabled!) -->
 <input type="radio" name="main-tab" id="rtab-timeline" class="vh-ctrl" checked>
+<input type="radio" name="main-tab" id="rtab-profile" class="vh-ctrl">
 <input type="radio" name="main-tab" id="rtab-overview" class="vh-ctrl">
 <input type="radio" name="main-tab" id="rtab-people" class="vh-ctrl">
 
@@ -1477,6 +1549,7 @@
       </div>
       <nav class="tab-nav" aria-label="アーカイブ表示切替">
         <label for="rtab-timeline" class="tab-btn">年表タイムライン</label>
+        <label for="rtab-profile" class="tab-btn">プロフィール</label>
         <label for="rtab-overview" class="tab-btn">俯瞰マップ</label>
         <label for="rtab-people" class="tab-btn">人物・日常・音楽</label>
       </nav>
@@ -2075,6 +2148,67 @@
       </div>
     </section>
 
+    <!-- TAB: PROFILE -->
+    <section id="tab-profile" class="tab-panel">
+      <nav class="pf-nav" aria-label="プロフィールの目次"><a href="#pf-basic">基本データ</a><a href="#pf-look">服と髪</a><a href="#pf-food">食べ物とコーヒー</a><a href="#pf-day">1日の流れと休日</a><a href="#pf-work">仕事</a><a href="#pf-office">職場の人</a><a href="#pf-friends">家族と友人との距離</a><a href="#pf-likes">好きな作品</a><a href="#pf-body">体質と癖</a><a href="#pf-values">考え方</a><a href="#pf-path">今の性格になるまで</a></nav>
+      <div class="sub-section pf-sec" id="pf-basic">
+        <h2 class="section-heading">基本データ</h2>
+        <div class="pf-basic"><a href="#lb-full_ayumi36" data-open-lb="lb-full_ayumi36" class="pf-face"><span class="face-pic pic-ayumi36_face" role="img" aria-label="星野歩美（現在） 顔"></span></a><dl class="pf-rows "><div><dt>名前</dt><dd>星野 歩美（ほしの あゆみ）。母が姓名判断の画数で決めた</dd></div><div><dt>生年月日</dt><dd>1989年10月25日（37歳）・O型</dd></div><div><dt>出身</dt><dd>神奈川県横浜市</dd></div><div><dt>住まい</dt><dd>西荻窪で一人暮らし。都心に出やすく、家賃が手頃で静かなため</dd></div><div><dt>身長・体重</dt><dd>158cm・49kg</dd></div><div><dt>学歴</dt><dd>市立姜凌高校 → 上智大学文学部新聞学科</dd></div><div><dt>勤務先</dt><dd>株式会社幻氷舎『MARGE』編集部（神保町駅から徒歩5分）</dd></div><div><dt>役職</dt><dd>特集デスク兼チーフ編集者</dd></div><div><dt>資格</dt><dd>図書館司書、簿記2級、校正技能検定上級、普通自動車免許</dd></div><div><dt>家族</dt><dd>父・修、母・幸子、妹・芽衣子（既婚。甥と姪が1人ずつ）</dd></div><div><dt>呼ばれ方</dt><dd>職場では苗字、友人からは「星野」か「歩美」</dd></div><div><dt>恋愛的指向</dt><dd>アロマンティック</dd></div><div><dt>得意科目</dt><dd>世界史と現代文。苦手なのは美術で、絵は観るほうが好き</dd></div><div><dt>情報源</dt><dd>業界誌とニュースサイト。私用のSNSは最小限にしている</dd></div></dl></div>
+      </div>
+
+      <div class="sub-section pf-sec" id="pf-look">
+        <h2 class="section-heading">服と髪</h2>
+        <div class="pf-colors" role="list" aria-label="よく着る色"><span role="listitem"><i style="background:#232323"></i>黒</span><span role="listitem"><i style="background:#8E8E8C"></i>グレー</span><span role="listitem"><i style="background:#D9C8AF"></i>ベージュ</span><span role="listitem"><i style="background:#28344C"></i>ネイビー</span><span role="listitem"><i style="background:#FFFFFF"></i>白</span><span role="listitem"><i style="background:#6F2738"></i>ボルドー<small>差し色</small></span><span role="listitem"><i style="background:#6C6B3E"></i>オリーブ<small>秋冬</small></span><span role="listitem"><i style="background:#B88A57"></i>キャメル<small>秋冬</small></span></div><div class="pf-grid g3"><div class="pf-card"><h3 class="pf-card-title">髪型</h3><p>顎のラインで揃えた、真ん中分けのショートボブ。前髪は作らず、色は地毛に近いダークブラウン。2019年から変えていない。美容室での注文は「いつもので」だけで、朝はドライヤーとブラシで済ませる。</p></div><div class="pf-card"><h3 class="pf-card-title">仕事の日</h3><p>ベージュのトレンチ、白のブラウス、ネイビーのワイドパンツが定番。打ち合わせの日は、紺とベージュのシルクスカーフを足す。ジャケットは黒かネイビーで、中はボルドーのシャツか白のカシュクールブラウス。</p></div><div class="pf-card"><h3 class="pf-card-title">休みの日</h3><p>ロングカーディガンにニットかカットソー、ウエストが紐のワイドパンツ。黒のロングワンピースにケープカーディガンを羽織る日もある。楽でも、だらしなく見えない線は守る。</p></div><div class="pf-card"><h3 class="pf-card-title">靴とバッグ</h3><p>茶色のショートブーツ、低めのポインテッドパンプス、ビット付きのローファー。ヒールは3〜5cmまで。バッグはA4が入る革のハンドバッグで、色はダークブラウン、ボルドー、トープ。</p></div><div class="pf-card"><h3 class="pf-card-title">アクセサリー</h3><p>ゴールドで統一。小さなフープピアス、細いチェーンのネックレス、茶色の革ベルトの腕時計。日によってバングルを足す。</p></div><div class="pf-card"><h3 class="pf-card-title">メイク</h3><p>ファンデーション、眉、軽いアイライン、薄いリップ。KATE、excel、マキアージュが中心で、近所でも職場の近くでも同じものが買えることを優先する。ポイントは貯めるが、校了が重なると期限を切らす。</p></div></div>
+      </div>
+
+      <div class="sub-section pf-sec" id="pf-food">
+        <h2 class="section-heading">食べ物とコーヒー</h2>
+        <div class="pf-grid g3"><div class="pf-card"><h3 class="pf-card-title">好きな食べ物</h3><p><b>おでん</b>（冬の定番。コンビニで一人分を買う）、<b>葡萄</b>（読書しながら食べられる）、<b>モンブラン</b>（甘いものは普段あまり食べないが、これは別）、<b>エビとカニ</b>（寿司屋や定食屋で見かけたら頼む）。</p></div><div class="pf-card"><h3 class="pf-card-title">苦手な食べ物</h3><p><b>魚卵全般</b>。小学4年で虫の卵を見せられて以来、粒々したものが駄目になった。調味料程度なら我慢できる。<a href="#entry-6" class="js-jump-entry pf-jump" data-jump-target="entry-6">1999年の年表へ</a></p></div><div class="pf-card"><h3 class="pf-card-title">コーヒー</h3><p>ブラック派。豆はコロンビアかグアテマラの中煎りが好み。家ではハンドドリップ、忙しい朝はインスタント、カフェではエスプレッソ。疲れた日だけ砂糖を少し入れる。</p></div><div class="pf-card"><h3 class="pf-card-title">お酒</h3><p>強く、酔っても変わらない。ワインや梅酒のように、ゆっくり味わえるものを選ぶ。</p></div><div class="pf-card"><h3 class="pf-card-title">料理</h3><p>作れるが、帰宅後に台所へ立つ気力がなく、平日はコンビニか駅ビルの惣菜。祖母の家で手伝って覚えた餃子と鍋物は、一通り作れる。</p></div><div class="pf-card"><h3 class="pf-card-title">カフェの選び方</h3><p>静かで長居できる、個人経営の店。人の動線から外れた奥の席に座る。味よりも環境を優先する。</p></div></div>
+      </div>
+
+      <div class="sub-section pf-sec" id="pf-day">
+        <h2 class="section-heading">1日の流れと休日</h2>
+        <div class="pf-two"><div class="pf-box"><h3 class="pf-card-title">平日</h3><ol class="pf-day"><li><time>6:30</time><div><b>起床</b><p>目覚ましは2回止める。コーヒー、シャワー、化粧、パンの朝食。服とカバンの中身は前の晩に用意してある。</p></div></li><li><time>8:00前</time><div><b>家を出る</b><p>電車は乗り換え1回で約40分。座れたらKindleか業界誌、立っている日はスマホでニュースを見る。</p></div></li><li><time>19〜20時</time><div><b>退社</b><p>入稿前と校了前は22時以降になる。帰りの電車では、翌日の優先順位を整理する。</p></div></li><li><time>20時頃</time><div><b>帰宅</b><p>コーヒーを淹れてメールを確認し、買ってきた惣菜で夕食。</p></div></li><li><time>21時頃</time><div><b>noteか読書</b><p>1日のうちで一番好きな時間。</p></div></li><li><time>0時前</time><div><b>布団に入る</b><p>本を読みながら眠くなるのを待つ。</p></div></li></ol></div><div class="pf-box"><h3 class="pf-card-title">休日と趣味</h3><dl class="pf-rows slim"><div><dt>土曜</dt><dd>洗濯、掃除、食材の買い出し。15時頃、混む時間を避けてカフェへ行き、noteの下書きか読書をする。</dd></div><div><dt>日曜</dt><dd>予定は入れない。映画館へ行くか、家で本を読む。たまに美術館。どれも一人で過ごす。</dd></div><div><dt>趣味</dt><dd>noteで本の感想、映画レビュー、歌詞の解釈を書く。フィギュアスケートは冬季五輪の中継をほぼ観る。一人旅も好きだが、最近は行けていない。</dd></div><div><dt>運動</dt><dd>運動神経は人並み。家族全員スキーが得意で、一家で富士山にも登った。ボルダリングは筋肉痛がひどくて続かなかった。</dd></div><div><dt>息抜き</dt><dd>一人でカフェに行き、何も考えずにコーヒーを飲む時間。帰宅して玄関のドアを閉めた瞬間にもほっとする。家では70年代の洋楽を流しながら本を読む。</dd></div></dl></div></div>
+      </div>
+
+      <div class="sub-section pf-sec" id="pf-work">
+        <h2 class="section-heading">仕事</h2>
+        <div class="pf-grid g3"><div class="pf-card"><h3 class="pf-card-title">仕事の範囲</h3><p>巻頭特集と第二特集の企画立案が軸。企画審査、台割、外部への発注と進行管理、広告部との調整、Web先行記事とSNS展開の設計、初校から色校までの確認、若手の企画監修を受け持つ。編集長が不在の時は判断を代行する。</p></div><div class="pf-card"><h3 class="pf-card-title">2025年の担当</h3><p>巻頭特集「平成ギャル文化を今、読み直す」、連載「働く女の本棚」、特集「30代からの服と暮らしの整え方」、Web連動企画「#わたしの平成」。ファッション、コスメ、ライフスタイルブランドの編集タイアップも並行した。<a href="#entry-34" class="js-jump-entry pf-jump" data-jump-target="entry-34">2025年の年表へ</a></p></div><div class="pf-card"><h3 class="pf-card-title">資格と勉強</h3><p>司書は大学で取得し、簿記は通信講座、校正は実務と並行して上級まで取った。今もウェブライティングやSEOの講座を定期的に受けている。</p></div></div>
+      </div>
+
+      <div class="sub-section pf-sec" id="pf-office">
+        <h2 class="section-heading">職場の人</h2>
+        <div class="pf-grid g3"><div class="pf-card"><div class="pf-who"><h3 class="pf-card-title">瀬川</h3><span>編集長</span><em class="pf-tag t">信頼</em></div><p>数字と企画の構造で判断する人。編集方針の最終判断と、広告部との調整を預けている。それ以外でどこまで踏み込んでくるかは、まだ測りきれていない。</p></div><div class="pf-card"><div class="pf-who"><h3 class="pf-card-title">黒田</h3><span>社内SE</span><em class="pf-tag t">信頼</em></div><p>ほぼリモート勤務。いつもヘッドホンを下げて眠そうにしているが、面倒見がよく、炎上案件も冷静に片づける。</p></div><div class="pf-card"><div class="pf-who"><h3 class="pf-card-title">田中</h3><span>営業</span><em class="pf-tag n">苦手</em></div><p>会議で的外れな発言が多く、「読者目線で」と言いながら主観を押し付ける。恋人の有無など、プライベートにも踏み込んでくる。</p></div><div class="pf-card"><div class="pf-who"><h3 class="pf-card-title">長谷川</h3><span>経理</span><em class="pf-tag n">苦手</em></div><p>領収書の期限と入力ミスに厳しい。正確さは大事だと認めた上で、もう少し柔軟でもいいと思っている。</p></div><div class="pf-card"><div class="pf-who"><h3 class="pf-card-title">浅井</h3><span>編集部</span><em class="pf-tag k">後輩</em></div><p>口調は素っ気ないが、観察力が鋭い。星野のことを陰で「無言の差し戻し」と呼んでいる。</p></div><div class="pf-card"><div class="pf-who"><h3 class="pf-card-title">村山</h3><span>編集部</span><em class="pf-tag k">後輩</em></div><p>努力家で感性が豊か。瀬川には何でも話すが、星野にはまだ少し距離がある。</p></div></div>
+      </div>
+
+      <div class="sub-section pf-sec" id="pf-friends">
+        <h2 class="section-heading">家族と友人との距離</h2>
+        <div class="pf-two"><div class="pf-box"><h3 class="pf-card-title">会う頻度と連絡</h3><dl class="pf-rows slim"><div><dt>芽生</dt><dd>電話は月1回。会ってお茶をするのは数ヶ月に一度で、都内のカフェで2時間ほど話す。</dd></div><div><dt>芽生と理紗</dt><dd>三人で会うのは年1回。都内のカフェで、昼から夕方に2〜3時間。</dd></div><div><dt>年賀状</dt><dd>会社関係、疎遠になった地元の友人、芽生、理紗とやり取りしている。</dd></div><div><dt>社内の飲み会</dt><dd>年3〜4回。歓送迎会、忘年会、新年会だけ出て、二次会は断る。</dd></div><div><dt>社外の会食</dt><dd>謝恩会やレセプションを含めて年10回前後。自分から挨拶に回り、若手を先方に紹介する。</dd></div></dl></div><div class="pf-box"><h3 class="pf-card-title">家族</h3><dl class="pf-rows slim"><div><dt>父・修</dt><dd>黙っていても居心地が悪くならず、家族の中で一番楽な相手。noteに歌詞の解釈を書くのも父の影響。</dd></div><div><dt>母・幸子</dt><dd>社交的で、同じ処世術を娘にも身につけてほしかった人。どちらが正しいかではなく、性格が合わない。</dd></div><div><dt>妹・芽衣子</dt><dd>明るくて要領がいい、正反対の性格。子どもの頃は泣くまで言い負かしていた。甥と姪は可愛いが、1日相手をするとぐったりする。</dd></div><div><dt>祖母・文代</dt><dd>「いつもシャンとしてる」と可愛がってくれた人。虫も蛇も平気なところだけは似なかった。</dd></div></dl></div></div>
+      </div>
+
+      <div class="sub-section pf-sec" id="pf-likes">
+        <h2 class="section-heading">好きな作品</h2>
+        <div class="pf-grid g2"><div class="pf-card"><h3 class="pf-card-title">作家</h3><p><b>角田光代</b>の短編集。日常の中の小さな違和感の描き方を評価している。</p></div><div class="pf-card"><h3 class="pf-card-title">映画監督</h3><p><b>是枝裕和</b>は家族の関係を丁寧に描くところ、<b>ウディ・アレン</b>は皮肉の利いた会話が好み。</p></div><div class="pf-card"><h3 class="pf-card-title">俳優</h3><p><b>もたいまさこ</b>の自然体、<b>安藤サクラ</b>の泣かせようとしない感情表現、<b>田中裕子</b>の抑えた演技。感情を大げさに見せる演技は苦手。</p></div><div class="pf-card"><h3 class="pf-card-title">音楽の聴き方</h3><p>曲で泣いた経験はほとんどなく、構成と歌詞を評価する聴き方をする。スピッツは言い回し、カヒミ・カリィは声の質感、くるりは「ばらの花」だけが特に好き。m-floとcapsuleは作業用。<label for="rtab-people" class="pf-jump">音楽の一覧は「人物・日常・音楽」へ</label></p></div></div>
+      </div>
+
+      <div class="sub-section pf-sec" id="pf-body">
+        <h2 class="section-heading">体質と癖</h2>
+        <div class="pf-grid g4"><div class="pf-card"><h3 class="pf-card-title">暑さ</h3><p>かなり苦手。夏は外に出て5分で汗ばみ、冷房との温度差で頭痛が出ることもある。好きな室温は22度くらい。</p></div><div class="pf-card"><h3 class="pf-card-title">寒さ</h3><p>暑さより我慢が利くだけで、平気ではない。薄手の暖かいインナーにコートとストールを重ね、帰宅後は湯船に浸かる。</p></div><div class="pf-card"><h3 class="pf-card-title">疲れ方</h3><p>肩こりと眼精疲労は慢性で、軽い貧血もある。疲れは少しずつ溜まり、ある日急に限界が来る。満員電車と、人の多い場所に長くいるのも消耗する。</p></div><div class="pf-card"><h3 class="pf-card-title">手術と検診</h3><p>数年前に良性の腫瘍を手術した。入院中もノートPCで仕事をして、主治医に止められている。以来、年2回の検診と月1回の血液検査を続けている。</p></div><div class="pf-card"><h3 class="pf-card-title">癖</h3><p>眉間にしわを寄せる、腕を組む、口元に手を持っていく。考えている時に出るため、怒っていると誤解されやすい。本当に怒った時は、逆に静かになる。</p></div><div class="pf-card"><h3 class="pf-card-title">動物</h3><p>犬より猫。気が向いた時だけ近くに来る距離がちょうどいい。帰りが遅いので飼っていない。</p></div><div class="pf-card"><h3 class="pf-card-title">人の好み</h3><p>好感を持つのは、干渉しない人と職人気質の人。苦手なのは、うるさい人、だらしない人、噂好きで距離の近い人。</p></div><div class="pf-card"><h3 class="pf-card-title">ピアノ</h3><p>小学1年から卒業まで習った。弾くのは実家に帰った時だけで、特技として扱われるのは面倒だと思っている。</p></div></div>
+      </div>
+
+      <div class="sub-section pf-sec" id="pf-values">
+        <h2 class="section-heading">考え方</h2>
+        <p class="section-desc">見出しを押すと開きます。</p>
+        <div class="pf-values"><div class="pf-vgroup"><h3 class="pf-card-title">仕事</h3><details><summary>原稿を見る順番</summary><p>最初に見るのは文章の出来ではなく、読み終えた後に何が残るか。読者が電車を降りる時に持って帰れるものが一つもなければ、構成が正確でも通さない。営業出身なので、企画を聞いた時点で、売り場のどこに置かれて書店員が何と説明するかまで考える。</p></details><details><summary>好き嫌いと出来の評価</summary><p>分けて考える。新卒の頃、自分の仮タイトルを「今すぐ使える！文章テクニック5選」に変えられ、数字は悪くなかった。嫌いでも上手いと言えるようになったが、自分の仕事だと思いたくない感覚は残っている。</p></details><details><summary>恋愛が前提の企画</summary><p>「恋愛の要素を抜いたら何が残るか」を、会議で実際に問う。企画の芯があるかどうかが分かるため。恋愛に実感が持てないのは自分の側の事情として、作品の評価とは分ける。</p></details><details><summary>取材と、癖のあるライター</summary><p>取材は質問を事前に整理し、録音は必ず許可を取り、後で確認の連絡を入れる。癖のあるライターとは、方向性、締切、文字数、報酬だけをやり取りする。原稿の質が確かなので、付き合いは続けている。</p></details><details><summary>赤面した失敗</summary><p>入社2年目、会議の配布資料の数字を一桁間違え、橘課長に指摘された。外注ライターの締切を一週間勘違いして、謝罪の電話で声が上ずったこともある。</p></details></div><div class="pf-vgroup"><h3 class="pf-card-title">人との距離</h3><details><summary>断り方</summary><p>理由をはっきり伝え、代替案は出さず、「また今度」とも言わない。曖昧にすると期待されるため。仕事の依頼は、日程か専門外を理由に断る。</p></details><details><summary>初対面の相手</summary><p>出身や業界歴など無難な質問から入り、聞き役に回る。自分の話は必要最小限しかしない。</p></details><details><summary>感情の処理</summary><p>職場で苛立ったら深呼吸とコーヒー、収まらなければ帰宅後に長めの入浴。怒りは映画評や歌詞の解釈を書いて整理する。感傷的になりそうな時は、この後どうするかを先に考える。</p></details><details><summary>芽生と話が早い理由</summary><p>芽生は、星野が内心で思っていることを先に言う。言葉を選ばずに反論しても関係が壊れないので、子どもの頃に抑えた気の強さがそのまま出る。</p></details></div><div class="pf-vgroup"><h3 class="pf-card-title">お金と将来</h3><details><summary>お金の管理</summary><p>月収の3割を貯蓄に回し、蓄えは約1200万円。両親の介護費用として、別に500万円を確保している。投資はインデックスファンドと個人向け国債。衝動買いはせず、長く使えるものを選ぶ。</p></details><details><summary>50代以降</summary><p>会社に残るか、フリーランスになるかを選べる状態でいるのが目標。避けたいのは、介護と貧困が重なること。</p></details><details><summary>別の人生を選ぶなら</summary><p>地方の小さな町で、月に数本だけ仕事を受けるフリーランスの編集者。猫を飼い、近所とは挨拶程度の付き合いで静かに暮らす。</p></details></div><div class="pf-vgroup"><h3 class="pf-card-title">恋愛と結婚</h3><details><summary>アロマンティックの自覚</summary><p>惹かれ方を「見た目や動き」「身体」「恋愛」に分けると、ないのは恋愛だけ。大学時代、芽生の一言をきっかけに自分で調べて、この言葉に行き着いた。昔は悩んだが、今は楽だと感じている。<a href="#entry-19" class="js-jump-entry pf-jump" data-jump-target="entry-19">2010年の年表へ</a></p></details><details><summary>女性からの告白</summary><p>高校時代に一度だけある。友達としては好きだったが、特別な感情は湧かなかった。相手の性別ではなく、恋愛感情そのものがないのだと気づくきっかけになった。</p></details><details><summary>恋愛ものの作品</summary><p>構成や技法は分かるが、登場人物の感情は推測で読む。友情、家族、仕事への情熱を描いた作品のほうが実感を持てる。</p></details><details><summary>結婚と友情結婚</summary><p>友情結婚は、面会や税制の利点を認めた上で、利用するつもりはない。理想は、距離を保ちながら困った時に助け合える、同居人や親友のような関係。結婚も別居婚も、周囲の詮索が増えるだけだと見ている。</p></details><details><summary>出産と子育て</summary><p>興味がないわけではないが、憧れより先に、引き受ける覚悟があるかを考える。恋愛抜きで子どもの成長に関われる条件が揃うなら、やりたくないとは言い切れない。</p></details></div><div class="pf-vgroup"><h3 class="pf-card-title">人生観</h3><details><summary>寂しさと後悔</summary><p>どちらも否定はしないが、「仕方ない」という現実的な結論が先に来る。もう少し話せばよかったと思っても、毎回そうしたら疲れるという計算が勝つ。</p></details><details><summary>羨ましいと思う人</summary><p>恋愛や結婚に迷いなく憧れられる人と、意識しなくても職場で好かれる人。</p></details><details><summary>居場所</summary><p>生きることは、自分の居場所を見つけ続けることだと考えている。家庭で駄目なら学校、学校で駄目なら職場、職場で駄目なら一人の時間。今いる環境に納得できれば、それで十分とする。</p></details></div></div>
+      </div>
+
+      <div class="sub-section pf-sec" id="pf-path">
+        <h2 class="section-heading">今の性格になるまで</h2>
+        <p class="section-desc">出来事の詳細は、年表の該当する年で読めます。</p>
+        <ol class="pf-path"><li><div class="pf-when"><b>1997年</b><span>小学2年</span></div><p>読書感想文を直され、先に「何を書けば丸がもらえるか」を考えるようになる。<a href="#entry-4" class="js-jump-entry pf-jump" data-jump-target="entry-4">1997年の年表へ</a></p></li><li><div class="pf-when"><b>1999年</b><span>小学4年</span></div><p>虫の卵を見せられても反応せず、相手が諦めた。無反応は身を守る方法になると学ぶ。<a href="#entry-6" class="js-jump-entry pf-jump" data-jump-target="entry-6">1999年の年表へ</a></p></li><li><div class="pf-when"><b>2000年頃</b><span>小学校高学年</span></div><p>「しっかりした子」が役割になる。委員長も消去法で回ってきて、断れば無責任、続ければさらに任される。学年5位以内の成績も、母に比べられる中で評価されるための手段だった。</p></li><li><div class="pf-when"><b>2003年</b><span>中学2年</span></div><p>同級生に「何考えてるか分からない」と言われ、期待されないほうが楽だと確信する。</p></li><li><div class="pf-when"><b>2004年3月</b><span>中学2年の終わり</span></div><p>序列と同調に疲れ、受験を理由にブラスバンド部を辞める。<a href="#entry-11" class="js-jump-entry pf-jump" data-jump-target="entry-11">2004年の年表へ</a></p></li><li><div class="pf-when"><b>2005年</b><span>高校1年</span></div><p>クラスで「いないもの」とされていた湊に、声をかけなかった。<a href="#entry-13" class="js-jump-entry pf-jump" data-jump-target="entry-13">2005年の年表へ</a></p></li><li><div class="pf-when"><b>高校〜大学</b><span>書店のアルバイト</span></div><p>客がどの棚で止まり、何秒で判断し、何を買うかを観察する。編集者を志すきっかけになる。</p></li><li><div class="pf-when"><b>2008年〜</b><span>文芸サークル「遊筆」</span></div><p>合評会で先輩にも遠慮なく指摘し、「評論家」と呼ばれる。芽生が仕切り、理紗が場を和ませていたから続けられた。<a href="#entry-16" class="js-jump-entry pf-jump" data-jump-target="entry-16">2008年の年表へ</a></p></li><li><div class="pf-when"><b>2025年</b><span>36歳</span></div><p>卒業アルバムで湊の名前を見つける。声をかければよかったという思いと、関わらなくて正解だったという判断が、両方残っている。<a href="#entry-34" class="js-jump-entry pf-jump" data-jump-target="entry-34">2025年の年表へ</a></p></li></ol>
+      </div>
+    </section>
+
     <!-- TAB 2: OVERVIEW MAP -->
     <section id="tab-overview" class="tab-panel">
       <h2 class="section-heading">星野歩美 3時代のビジュアル変遷（16歳 → 26歳 → 36歳）</h2>
@@ -2201,7 +2335,7 @@
     <span class="family-pic pic-father" role="img" aria-label="父・修"></span>
     <div class="family-card-body">
       <h3 class="char-name">父・修</h3>
-      <div class="char-role">1965年生まれ</div>
+      <div class="char-role">1965年6月17日生まれ・O型</div>
       <p class="char-desc">70〜80年代の洋楽・邦楽をかける書斎の持ち主。コーヒーを淹れる人。2025年、喫茶店で『ほしのしんぶん』を歩美へ渡した。</p>
     </div>
   </a>
@@ -2209,7 +2343,7 @@
     <span class="family-pic pic-mother" role="img" aria-label="母・幸子"></span>
     <div class="family-card-body">
       <h3 class="char-name">母・幸子</h3>
-      <div class="char-role">1967年生まれ・長野出身</div>
+      <div class="char-role">1967年8月19日生まれ・O型・長野出身</div>
       <p class="char-desc">スキー場で父と知り合う。若い頃はバブル期にディスコへ通うなどよく遊んでいた。歩美に「若い頃の祖母にそっくり」と言う。</p>
     </div>
   </a>
@@ -2217,7 +2351,7 @@
     <span class="family-pic pic-meiko" role="img" aria-label="妹・芽衣子"></span>
     <div class="family-card-body">
       <h3 class="char-name">妹・芽衣子</h3>
-      <div class="char-role">1991年7月7日生まれ</div>
+      <div class="char-role">1991年7月7日生まれ・O型</div>
       <p class="char-desc">2016年結婚。長男（2019年5月18日生）と長女（2021年9月8日生）の二児の母。子どもの頃はエンジェルブルーやモー娘。が好きだった。</p>
     </div>
   </a>
@@ -2225,7 +2359,7 @@
     <span class="family-pic pic-grandma" role="img" aria-label="祖母・文代"></span>
     <div class="family-card-body">
       <h3 class="char-name">祖母・文代</h3>
-      <div class="char-role">1939〜2010年（享年71）</div>
+      <div class="char-role">1939年1月9日生まれ・A型 ／ 2010年没（享年71）</div>
       <p class="char-desc">長野県上田暮らし。戦時中に疎開してそのまま残った。歩美に着付けを教え、魚卵抜きの出前寿司を取ってくれた。2010年12月に脳梗塞で死去。</p>
     </div>
   </a>
@@ -2251,8 +2385,8 @@
     </a>
     <div class="char-showcase-body">
       <h3 class="char-name">前園 芽生（まえぞの めい）</h3>
-      <div class="char-role">学生時代からの親友 ／ 上智大学 文芸サークル「遊筆」</div>
-      <p class="char-desc">2008年の大学入学時に出会った友人。2010年の何気ない一言が歩美のアロマンティック自覚のきっかけになり、2011年の東日本大震災では歩美の部屋に泊まった。2016年には立ち飲み屋〜バーへ同行し、2026年、歩美から初めてアロマンティックであることを伝えられた。</p>
+      <div class="char-role">1989年11月5日生まれ ／ 学生時代からの親友 ／ 総合出版社の雑誌記者</div>
+      <p class="char-desc">2008年に上智大学の文芸サークル「遊筆」で出会った友人。2010年の何気ない一言が歩美のアロマンティック自覚のきっかけになり、2011年の東日本大震災では歩美の部屋に泊まった。2016年には立ち飲み屋〜バーへ同行し、2026年、歩美から初めてアロマンティックであることを伝えられた。</p>
     </div>
   </div>
 
@@ -2264,8 +2398,8 @@
     </a>
     <div class="char-showcase-body">
       <h3 class="char-name">朝永 理紗（ともなが りさ）</h3>
-      <div class="char-role">大学時代からの友人 ／ 上智大学 文芸サークル「遊筆」（イラストは大学時代）</div>
-      <p class="char-desc">外国語学部英語学科出身の、サークルの同期。おっとりしていて、自然に空気を整えるタイプ。歩美にとっては「喋らなくても気まずくない」相手。2009年に芽生と三人で草津温泉へ旅行し、2014年秋に大学時代からの彼氏と結婚した。現在は神奈川県内の公立中学校の英語教師で、小学生の子供が2人いる。三人で集まるのは半年に1回くらい。</p>
+      <div class="char-role">1990年1月23日生まれ ／ 大学時代からの友人 ／ 中学校の英語教師（イラストは大学時代）</div>
+      <p class="char-desc">外国語学部英語学科出身の、サークルの同期。おっとりしていて、自然に空気を整えるタイプ。歩美にとっては「喋らなくても気まずくない」相手。2009年に芽生と三人で草津温泉へ旅行し、2014年秋に大学時代からの彼氏と結婚した。現在は神奈川県内の公立中学校の英語教師で、小学生の子供が2人いる。三人で会うのは年に1回で、年賀状は毎年やり取りしている。</p>
     </div>
   </div>
 
@@ -3070,7 +3204,7 @@
         setTimeout(function() {
           var el = document.getElementById(tid);
           if (el) {
-            el.scrollIntoView({ behavior: "smooth", block: "center" });
+            el.scrollIntoView({ behavior: "smooth", block: el.offsetHeight > window.innerHeight * 0.5 ? "start" : "center" });
             el.classList.add("flash-highlight");
             setTimeout(function() { el.classList.remove("flash-highlight"); }, 2200);
           }
